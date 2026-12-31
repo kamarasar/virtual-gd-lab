@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual GD Lab — Student Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">GD</span>
+      <div>
+        Virtual GD Lab
+        <span class="brand-sub">Student Portal</span>
+      </div>
+    </div>
+    <div class="user-bar">
+      <span class="user-chip">
+        <span class="user-chip-avatar" id="user-avatar">ST</span>
+        <span id="user-label">Loading...</span>
+      </span>
+      <button class="btn btn-secondary btn-sm" id="logout-btn">Switch User</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Assigned Sessions</h1>
+        <p class="page-subtitle">Give recording consent to join live audio rooms and review your published feedback.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Assigned</div>
+        <div class="kpi-value" id="kpi-assigned">0</div>
+        <div class="kpi-sub">Total GD sessions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Rooms</div>
+        <div class="kpi-value" id="kpi-open">0</div>
+        <div class="kpi-sub">Ready to join</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Uploaded</div>
+        <div class="kpi-value" id="kpi-uploaded">0</div>
+        <div class="kpi-sub">Audio recordings saved</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Results</div>
+        <div class="kpi-value" id="kpi-published">0</div>
+        <div class="kpi-sub">Published evaluations</div>
+      </div>
+    </div>
+
+    <div id="student-alert" class="alert hidden"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 style="margin:0;">Sessions</h2>
+        <button class="btn btn-ghost btn-sm" id="refresh-btn">Refresh</button>
+      </div>
+      <div id="sessions-container">Loading sessions...</div>
+    </div>
+
+    <div id="result-card" class="card hidden">
+      <div class="card-header">
+        <h2 style="margin:0;">My Published Evaluation</h2>
+        <div class="row-actions no-print" style="margin:0;">
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn btn-secondary btn-sm" id="close-result-btn">Close</button>
+        </div>
+      </div>
+      <div id="result-content"></div>
+    </div>
+  </main>
+
+  <script defer src="/static/js/api.js?v=2"></script>
+  <script defer src="/static/js/student.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual GD Lab — Live Audio Room</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=2" />
+  <!-- LiveKit JS SDK served locally (gzipped + cached) for fast loading over forwarded ports -->
+  <script defer src="/static/js/vendor/livekit-client.umd.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">GD</span>
+      <div>
+        Virtual GD Lab
+        <span class="brand-sub">Live Audio Studio</span>
+      </div>
+    </div>
+    <div class="user-bar">
+      <span class="user-chip">
+        <span class="user-chip-avatar" id="user-avatar">ST</span>
+        <span id="user-label">Loading...</span>
+      </span>
+      <a id="dashboard-link" href="/student" class="btn btn-secondary btn-sm">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="room-alert" class="alert hidden"></div>
+
+    <div class="room-shell">
+      <div class="session-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+            <span class="rec-badge" id="room-mode-badge"><span class="rec-dot"></span> Recording</span>
+            <span class="badge badge-indigo">Audio Only</span>
+          </div>
+          <h2 id="room-topic" style="margin:0 0 4px; font-size:1.35rem;">Connecting to room...</h2>
+          <div class="muted" id="room-meta">Preparing microphone &amp; LiveKit session...</div>
+        </div>
+        <div class="room-timer" id="room-timer">00:00</div>
+      </div>
+
+      <div id="participant-grid" class="participant-grid"></div>
+
+      <div class="room-dock">
+        <button id="mute-btn" class="btn btn-secondary" disabled>Mute Mic</button>
+        <button id="end-session-btn" class="btn btn-danger hidden">End Session for All</button>
+        <button id="leave-btn" class="btn btn-danger" disabled>Leave &amp; Upload</button>
+        <button id="retry-upload-btn" class="btn btn-primary hidden">Retry Upload</button>
+      </div>
+
+      <div id="upload-status" class="muted" style="text-align:center; margin-top:14px;"></div>
+    </div>
+
+    <!-- Container for remote audio elements -->
+    <div id="audio-container" class="hidden"></div>
+  </main>
+
+  <script defer src="/static/js/api.js?v=2"></script>
+  <script defer src="/static/js/room.js?v=2"></script>
+</body>
+</html>

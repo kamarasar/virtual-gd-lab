@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual GD Lab — Faculty Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">GD</span>
+      <div>
+        Virtual GD Lab
+        <span class="brand-sub">Faculty Control Center</span>
+      </div>
+    </div>
+    <div class="user-bar">
+      <button class="btn btn-secondary btn-sm" id="open-settings-btn" title="Configure Gemini API &amp; model">
+        <span class="status-dot" id="header-ai-dot"></span>
+        AI &amp; Server Settings
+      </button>
+      <span class="user-chip">
+        <span class="user-chip-avatar" id="user-avatar">ST</span>
+        <span id="user-label">Loading...</span>
+      </span>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Switch User</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Discussion Sessions &amp; Evaluations</h1>
+        <p class="page-subtitle">Create GD rooms, monitor recordings, run local Whisper + Gemini evaluations, and export reports.</p>
+      </div>
+      <div class="row-actions no-print" style="margin:0;">
+        <button class="btn btn-success" id="sample-data-btn">Run Sample Data Evaluation</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Sessions</div>
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-sub">All created &amp; sample</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Rooms</div>
+        <div class="kpi-value" id="kpi-active">0</div>
+        <div class="kpi-sub">Scheduled or live now</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Evaluated</div>
+        <div class="kpi-value" id="kpi-eval">0</div>
+        <div class="kpi-sub">Ready for review / published</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AI Model</div>
+        <div class="kpi-value" id="kpi-model" style="font-size:1.05rem; margin-top:10px;">Loading...</div>
+        <div class="kpi-sub" id="kpi-ai-state">Checking configuration</div>
+      </div>
+    </div>
+
+    <div id="staff-alert" class="alert hidden"></div>
+
+    <div class="grid-2 no-print">
+      <div class="card">
+        <div class="card-header">
+          <h2 style="margin:0;">Create New GD Session</h2>
+          <span class="badge badge-indigo">2–6 Students</span>
+        </div>
+        <form id="create-session-form">
+          <div class="field">
+            <label for="topic-input">Discussion Topic</label>
+            <input type="text" id="topic-input" minlength="2" maxlength="300" placeholder="e.g., Should AI tools be allowed during university lab exams?" required />
+            <div class="field-hint">Enter at least 2 characters.</div>
+          </div>
+          <div class="field">
+            <label for="duration-input">Duration (minutes)</label>
+            <input type="number" id="duration-input" min="1" max="120" value="10" required />
+          </div>
+          <div class="field">
+            <label>Assign Students</label>
+            <div id="student-checkboxes" class="checkbox-grid"></div>
+          </div>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary">Create Session</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 style="margin:0;">Pipeline &amp; System Status</h2>
+          <button class="btn btn-ghost btn-sm" id="refresh-status-btn">Refresh</button>
+        </div>
+        <div class="status-row">
+          <span><strong>Gemini API Key</strong></span>
+          <span id="status-gemini-key" class="badge badge-gray">Checking...</span>
+        </div>
+        <div class="status-row">
+          <span><strong>Active Gemini Model</strong></span>
+          <code id="status-gemini-model">—</code>
+        </div>
+        <div class="status-row">
+          <span><strong>LiveKit Audio Server</strong></span>
+          <span id="status-livekit" class="badge badge-gray">Checking...</span>
+        </div>
+        <p class="muted" style="margin:14px 0 12px;">
+          Need to switch Gemini models, update your server-side API key, or verify connectivity?
+          Use the in-app settings panel without editing files manually.
+        </p>
+        <div class="row-actions" style="margin-top:0;">
+          <button type="button" class="btn btn-secondary btn-sm" id="open-settings-btn-2">Open AI Settings</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="quick-test-gemini-btn">Test Gemini Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 style="margin:0;">Sessions</h2>
+        <button class="btn btn-ghost btn-sm no-print" id="refresh-sessions-btn">Refresh List</button>
+      </div>
+      <div id="sessions-container">Loading sessions...</div>
+    </div>
+
+    <div id="review-card" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2 id="review-title" style="margin:0;">Review Session</h2>
+          <div id="review-status" class="muted" style="margin-top:4px;"></div>
+        </div>
+        <div class="row-actions no-print" style="margin:0;">
+          <a class="btn btn-secondary btn-sm" id="export-csv-btn" href="#" target="_blank">Export CSV</a>
+          <a class="btn btn-secondary btn-sm" id="export-json-btn" href="#" target="_blank">Export JSON</a>
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">Print / PDF</button>
+          <button class="btn btn-success btn-sm" id="publish-btn">Publish Results</button>
+          <button class="btn btn-ghost btn-sm" id="close-review-btn">Close</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px;">Merged Transcript (Anonymous IDs Only)</h3>
+      <div id="transcript-box" class="transcript-box"></div>
+
+      <h3 style="margin-top:22px;">Student Evaluations</h3>
+      <p class="muted" style="margin-top:-4px; margin-bottom:14px;">Review AI scores alongside verbatim evidence quotes, adjust final scores if needed, save, then publish to students.</p>
+      <div id="evaluations-container"></div>
+    </div>
+  </main>
+
+  <!-- Settings Modal (Porting Gemini API key & model from web UI to server .env) -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">AI &amp; Server Settings</h2>
+        <button class="btn btn-ghost btn-sm" id="close-settings-btn">Close</button>
+      </div>
+      <div id="settings-alert" class="alert hidden"></div>
+
+      <div class="status-row">
+        <span>Current Gemini Key (server <code>.env</code>)</span>
+        <span id="modal-key-status" class="badge badge-gray">Checking...</span>
+      </div>
+
+      <form id="settings-form">
+        <div class="field">
+          <label for="settings-model">Active Gemini Model</label>
+          <select id="settings-model"></select>
+          <div class="field-hint">
+            If the selected model temporarily returns 503 high demand, the backend automatically falls back to <code>gemini-3.5-flash-lite</code> / <code>gemini-3.1-flash-lite</code>.
+          </div>
+        </div>
+        <div class="field">
+          <label for="settings-api-key">Update Gemini API Key (optional)</label>
+          <input type="password" id="settings-api-key" placeholder="Leave blank to keep existing key in .env" autocomplete="off" />
+          <div class="field-hint">
+            Keys are saved strictly on the server inside <code>virtual_gd_lab/.env</code> and are never sent back to browsers.
+          </div>
+        </div>
+        <div class="row-actions" style="justify-content:space-between;">
+          <button type="button" class="btn btn-secondary" id="modal-test-btn">Test Connection</button>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="/static/js/api.js?v=2"></script>
+  <script defer src="/static/js/staff.js?v=2"></script>
+</body>
+</html>

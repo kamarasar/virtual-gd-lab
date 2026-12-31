@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual GD Lab — Group Discussion &amp; AI Evaluation</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">GD</span>
+      <div>
+        Virtual GD Lab
+        <span class="brand-sub">Audio Discussion &amp; AI Evaluation Studio</span>
+      </div>
+    </div>
+    <div class="user-bar">
+      <span class="badge badge-indigo">Local Lab Demo</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-layout">
+      <section class="hero-panel">
+        <div class="hero-kicker">University Communication Lab</div>
+        <h1>Structured Group Discussions, Evaluated Fairly.</h1>
+        <p>
+          Host live audio-only GD sessions with up to 6 students, transcribe each microphone locally with Whisper,
+          and generate evidence-backed rubric evaluations using Gemini.
+        </p>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-icon">1</span>
+            <div><strong>Live Audio-Only Rooms</strong> &mdash; Real-time LiveKit rooms with speaking indicators, timer, and mute controls.</div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">2</span>
+            <div><strong>Local Whisper Transcription</strong> &mdash; Per-browser recording merged chronologically with <code>vad_filter</code> and offset sync.</div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">3</span>
+            <div><strong>Fair AI + Code Scoring</strong> &mdash; Participation computed in Python; Gemini judges ideas without penalising Tamil-English mixing.</div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">4</span>
+            <div><strong>Staff Review &amp; Export</strong> &mdash; Edit scores, inspect verbatim quotes, publish to students, and export CSV/JSON/PDF.</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" style="margin-bottom:0;">
+        <h2>Sign in to Demo Lab</h2>
+        <p class="muted" style="margin-bottom:18px;">
+          Select a seeded account below to enter the workspace. No passwords required for this local demo.
+        </p>
+        <div id="login-alert" class="alert hidden"></div>
+
+        <h3>Faculty / Staff</h3>
+        <div id="staff-list" class="user-grid" style="margin-bottom:22px;"></div>
+
+        <h3>Students</h3>
+        <div id="student-list" class="user-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="/static/js/api.js?v=2"></script>
+  <script defer src="/static/js/login.js?v=2"></script>
+</body>
+</html>
